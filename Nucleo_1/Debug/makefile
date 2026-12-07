@@ -75,8 +75,8 @@ all: main-build
 main-build: STM32H723_Nucleo_ETH.elf secondary-outputs
 
 # Tool invocations
-STM32H723_Nucleo_ETH.elf STM32H723_Nucleo_ETH.map: $(OBJS) $(USER_OBJS) C:\Users\w-dar\Desktop\Nucleo_1\STM32H723ZGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "STM32H723_Nucleo_ETH.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"C:\Users\w-dar\Desktop\Nucleo_1\STM32H723ZGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32H723_Nucleo_ETH.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+STM32H723_Nucleo_ETH.elf STM32H723_Nucleo_ETH.map: $(OBJS) $(USER_OBJS) C:\Users\w-dar\Documents\GitHub\STM32H723_ETH_DHCP\Nucleo_1\STM32H723ZGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "STM32H723_Nucleo_ETH.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"C:\Users\w-dar\Documents\GitHub\STM32H723_ETH_DHCP\Nucleo_1\STM32H723ZGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32H723_Nucleo_ETH.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

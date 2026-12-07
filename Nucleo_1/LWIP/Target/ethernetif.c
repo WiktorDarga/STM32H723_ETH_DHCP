@@ -33,7 +33,7 @@
 
 /* Within 'USER CODE' section, code will be kept by default at each generation */
 /* USER CODE BEGIN 0 */
-
+#include "board_identity.h"
 /* USER CODE END 0 */
 
 /* Private define ------------------------------------------------------------*/
@@ -256,15 +256,32 @@ static void low_level_init(struct netif *netif)
 
   /* USER CODE BEGIN MACADDRESS */
 
-  const char serial[]="A261100190";
+  char serial[11];
 
-  uint64_t code = serial[0]-'A';
+  if (!BoardIdentity_ReadSerial(serial))
+  {
+      Error_Handler();
+  }
+
+  // Sprawdzenie formatu: litera A-Z i 9 cyfr
+  if (serial[0] < 'A' || serial[0] > 'Z')
+  {
+      Error_Handler();
+  }
+
+  uint64_t code = (uint64_t)(serial[0] - 'A');
 
   for (uint8_t i = 1; i <= 9; i++)
   {
-	  code = code * 10ULL + (serial[i]-'0');
+      if (serial[i] < '0' || serial[i] > '9')
+      {
+          Error_Handler();
+      }
+
+      code = code * 10ULL + (uint64_t)(serial[i] - '0');
   }
 
+  // Utworzenie adresu MAC
   MACAddr[0] = 0x02;
   MACAddr[1] = (uint8_t)(code >> 32);
   MACAddr[2] = (uint8_t)(code >> 24);
