@@ -1,0 +1,2 @@
+../Core/Src/board_identity.c:10:6:BoardIdentity_IsEmpty	0	static
+../Core/Src/board_identity.c:17:6:BoardIdentity_ReadSerial	0	static
